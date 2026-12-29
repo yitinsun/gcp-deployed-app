@@ -40,8 +40,12 @@ function Invoke-Gcloud {
 
 function Test-Gcloud {
     param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Args)
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     & gcloud @Args 1>$null 2>$null
-    return $LASTEXITCODE -eq 0
+    $ok = $LASTEXITCODE -eq 0
+    $ErrorActionPreference = $previous
+    return $ok
 }
 
 Write-Output "Using project $ProjectId in $Region"
