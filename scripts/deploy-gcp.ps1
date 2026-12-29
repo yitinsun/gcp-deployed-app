@@ -118,7 +118,14 @@ foreach ($builder in @($cloudBuildSa, $computeSa)) {
         --member "serviceAccount:$builder" `
         --role "roles/artifactregistry.writer" `
         --project $ProjectId | Out-Null
+    Invoke-Gcloud projects add-iam-policy-binding $ProjectId `
+        --member "serviceAccount:$builder" `
+        --role "roles/cloudbuild.builds.builder" `
+        --condition=None | Out-Null
 }
+
+# IAM changes can take a short time to reach Cloud Build.
+Start-Sleep -Seconds 20
 
 $imageRoot = "$Region-docker.pkg.dev/$ProjectId/$Repository"
 $apiImage = "$imageRoot/${ApiService}:latest"
