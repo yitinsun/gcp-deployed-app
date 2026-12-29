@@ -1,0 +1,50 @@
+spring:
+  threads:
+    virtual:
+      enabled: true
+  main:
+    keep-alive: true
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+logging:
+  structured:
+    format:
+      console: ecs
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,firestore,pubSub
+springdoc:
+  show-actuator: false
+  packages-to-scan: com.yitinsun.orders.api
+order:
+  workers:
+    auto-start: true
+    delay-ms: 1000
+  claim-timeout-seconds: 30
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!local"
+order:
+  collection: ${ORDER_COLLECTION}
+  topic: ${ORDER_TOPIC}
+  subscription: ${ORDER_SUBSCRIPTION}
+  status-topic: ${ORDER_STATUS_TOPIC}
+  payment-secret-name: ${PAYMENT_API_KEY_SECRET}
+gcp:
+  project-id: ${GOOGLE_CLOUD_PROJECT}

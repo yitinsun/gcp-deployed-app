@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+node_modules/
+node_modules_broken*/
+dist/
+.vite/
+.env
+.env.*
+!.env.example

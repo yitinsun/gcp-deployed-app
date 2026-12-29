@@ -1,0 +1,10 @@
+order:
+  collection: orders
+  topic: orders
+  subscription: orders-sub
+  status-topic: order-status
+  payment-secret-name: local-payment-secret
+  workers:
+    delay-ms: 1000
+gcp:
+  project-id: local
