@@ -95,6 +95,12 @@ Invoke-Gcloud pubsub subscriptions add-iam-policy-binding $Subscription `
     --role "roles/pubsub.subscriber" `
     --project $ProjectId | Out-Null
 
+# subscriber can pull, but readiness calls subscriptions.get.
+Invoke-Gcloud pubsub subscriptions add-iam-policy-binding $Subscription `
+    --member "serviceAccount:$saEmail" `
+    --role "roles/pubsub.viewer" `
+    --project $ProjectId | Out-Null
+
 Invoke-Gcloud secrets add-iam-policy-binding $SecretName `
     --member "serviceAccount:$saEmail" `
     --role "roles/secretmanager.secretAccessor" `
