@@ -94,7 +94,7 @@ Invoke-Gcloud pubsub subscriptions add-iam-policy-binding $Subscription `
     --project $ProjectId | Out-Null
 
 $existingSecret = & gcloud secrets list --project $ProjectId --filter="name:$SecretName" --format="value(name)"
-if ($existingSecret -match "/secrets/$SecretName$") {
+if ($existingSecret -match "(^|/)$([regex]::Escape($SecretName))$") {
     Write-Output "Secret $SecretName already exists"
 } else {
     # The payment simulator loads this value and does not send it. Replace it later if a real key is required.
